@@ -49,3 +49,5 @@
 @media(max-width:720px){.bar{gap:10px}.flock{top:50%}.motion{width:32px;height:32px}.sky{clip-path:inset(0 0 0 37%)}}
 
 @media(max-width:720px){.logo img{width:38px;height:38px;margin-right:5px}}
+
+.logo{letter-spacing:.04em;font-weight:900}.logo span{color:#c033ff;margin-right:.28em}

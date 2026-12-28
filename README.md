@@ -1,6 +1,6 @@
-# Game-Developer-Career-Builder
+# V GAMES
 
-GameConnect is a game development guide with six courses, twelve job roles and a matching video tutorial for each course. No login or API keys are required.
+V GAMES is a game development guide with six courses, twelve job roles and a matching video tutorial for each course. No login or API keys are required.
 
 ## Run locally
 
