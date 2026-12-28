@@ -1,4 +1,5 @@
 'use client'
+import Cape from './Cape'
 import {useEffect,useState} from 'react'
 import {Pause,BookOpen,BriefcaseBusiness,Play,ArrowRight,ArrowLeft,ArrowUpRight,Code2,Box,Blocks,Braces,Shapes,Grid2X2} from 'lucide-react'
 const sections=['Courses','Job Roles','Video Tutorials']
@@ -37,7 +38,7 @@ useEffect(()=>{
 function flip(){setMotion(!motion);try{localStorage.setItem('gc-motion',motion?'off':'on')}catch{}}
 
 return <div className={motion?'animated':'still'}><header><div className="wrap bar"><a className="logo" href="#"><img src="/v-games.svg" alt="" width="50" height="50"/><span>V</span> GAMES</a>{!home&&<a href="#"><ArrowLeft size={17}/> Back home</a>}<button className="motion" onClick={flip} title={motion?'Pause animations':'Enable animations'} aria-label={motion?'Pause animations':'Enable animations'}>{motion?<Pause size={16}/>:<Play size={16}/>}</button></div></header>
-{home?<main><div className="hero"><Sky/><div className="wrap"><h1>Explore game<br/><span>development</span></h1><p>Choose a starting point for your game dev journey.</p></div></div>
+{home?<main><div className="hero">{motion&&<Cape/>}<Sky/><div className="wrap"><h1>Explore game<br/><span>development</span></h1><p>Choose a starting point for your game dev journey.</p></div></div>
 <div className="wrap choices">{sections.map((s,i)=>{const Icon=icons[i];return <a href={'#'+paths[i]} key={s} onPointerMove={light} className={'choice t'+i}><div className="art"><div className="shine"/></div><div className="info"><h2><Icon size={25}/>{s}</h2><p>{desc[i]}</p><b>{['Browse courses','Explore jobs','Watch tutorials'][i]}<ArrowRight size={18}/></b></div></a>})}</div></main>:
 <main key={section} className={'wrap detail t'+section}><nav>{sections.map((s,i)=><a key={s} href={'#'+paths[i]} aria-current={i===section?'page':undefined}>{s}</a>)}</nav>
 <h1>{sections[section]}</h1><p>{desc[section]}</p>
